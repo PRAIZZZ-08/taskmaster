@@ -36,7 +36,7 @@ func handleAdd(tasks []todo.Task, args []string) error {
 
 	// Create a new task with the provided description and a unique ID.
 	newTask := todo.Task{
-		ID:          len(tasks) + 1,
+		ID:          todo.NextID(tasks),
 		Description: description,
 		IsDone:      false,
 	}
@@ -50,6 +50,9 @@ func handleDone(tasks []todo.Task, args []string) error {
 	}
 
 	id, err := strconv.Atoi(args[0])
+	if err != nil {
+		return fmt.Errorf("invalid ID '%s': %v", args[0], err)
+	}
 
 	if err != nil {
 		return fmt.Errorf("invalid ID '%s': %v", args, err)
@@ -61,6 +64,7 @@ func handleDone(tasks []todo.Task, args []string) error {
 			return todo.SaveTasks(taskFile, tasks)
 		}
 	}
+
 	return fmt.Errorf("task %d not found", id)
 }
 
@@ -94,10 +98,13 @@ func main() {
 	command := os.Args[1]
 
 	// Load existing tasks from the file
-	tasks, _ := todo.LoadTasks(taskFile)
+	tasks, err := todo.LoadTasks(taskFile)
+	if err != nil {
+		fmt.Printf("Error: %v\n", err)
+		os.Exit(1)
+	}
 
 	// Route the command to the right logic
-	var err error
 	switch command {
 	case "list":
 		handleList(tasks)
@@ -108,7 +115,7 @@ func main() {
 	case "delete":
 		err = handleDelete(tasks, os.Args[2:])
 	default:
-		fmt.Printf("Unknown command: %s\n", command)
+		err = fmt.Errorf("unknown command: %s", command)
 	}
 
 	if err != nil {
