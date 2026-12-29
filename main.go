@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"taskmaster/todo"
+	"github.com/PRAIZZZ-08/taskmaster/todo"
 )
 
 const taskFile = "tasks.json"
@@ -52,6 +52,10 @@ func handleDone(tasks []todo.Task, args []string) error {
 	id, err := strconv.Atoi(args[0])
 	if err != nil {
 		return fmt.Errorf("invalid ID '%s': %v", args[0], err)
+	}
+
+	if err != nil {
+		return fmt.Errorf("invalid ID '%s': %v", args, err)
 	}
 
 	for i := range tasks {
