@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/PRAIZZZ-08/taskmaster/actions"><img src="https://img.shields.io/github/actions/workflow/status/PRAIZZZ-08/taskmaster/ci.yml?style=flat-square" alt="Build Status"></a>
+  <a href="https://github.com/PRAIZZZ-08/taskmaster/actions"><img src="https://img.shields.io/github/actions/workflow/status/PRAIZZZ-08/taskmaster/taskmaster-ci.yml?style=flat-square" alt="Build Status"></a>
   <a href="https://github.com/PRAIZZZ-08/taskmaster/releases"><img src="https://img.shields.io/github/v/release/PRAIZZZ-08/taskmaster?style=flat-square" alt="Latest Release"></a>
   <a href="https://pkg.go.dev/github.com/PRAIZZZ-08/taskmaster"><img src="https://pkg.go.dev/badge/github.com/PRAIZZZ-08/taskmaster.svg" alt="Go Reference"></a>
   <a href="https://goreportcard.com/report/github.com/PRAIZZZ-08/taskmaster"><img src="https://goreportcard.com/badge/github.com/PRAIZZZ-08/taskmaster?style=flat-square" alt="Go Report Card"></a>
